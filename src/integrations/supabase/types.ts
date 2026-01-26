@@ -54,7 +54,7 @@ export type Database = {
           altitude: number | null
           created_at: string | null
           id: number
-          location: unknown | null
+          location: unknown
           remora_id: number | null
           timestamp: number | null
         }
@@ -62,7 +62,7 @@ export type Database = {
           altitude?: number | null
           created_at?: string | null
           id?: number
-          location?: unknown | null
+          location?: unknown
           remora_id?: number | null
           timestamp?: number | null
         }
@@ -70,7 +70,7 @@ export type Database = {
           altitude?: number | null
           created_at?: string | null
           id?: number
-          location?: unknown | null
+          location?: unknown
           remora_id?: number | null
           timestamp?: number | null
         }
@@ -138,7 +138,7 @@ export type Database = {
           created_at: string | null
           gps_fix_id: number | null
           id: number | null
-          location: unknown | null
+          location: unknown
           people_count: number | null
           remora_id: number | null
           timestamp: number | null

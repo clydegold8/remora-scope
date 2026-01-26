@@ -27,8 +27,7 @@ import { useLoading } from "@/contexts/LoadingContext";
 import { WorldMap } from "@/components/world-map";
 
 export default function Dashboard() {
-  const currentYear = new Date().getFullYear();
-  const [selectedYear, setSelectedYear] = useState(currentYear);
+  const [selectedYear, setSelectedYear] = useState(2025);
 
   const { detections, yearlyStats, aggMonthStats } =
     useYearlyDetections(selectedYear);

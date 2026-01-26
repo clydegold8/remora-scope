@@ -1,10 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import type { LatLngExpression } from "leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.heat";
 import { DetectionData } from "@/hooks/useYearlyDetections";
-import "leaflet/dist/leaflet.css"; // Leaflet CSS
 
 // Component to auto-fit map to all coordinates
 const FitBounds = ({ locations }: { locations: [number, number][] }) => {
@@ -88,16 +88,15 @@ export function WorldMap({ detections, showMarkers = true }: WorldMapProps) {
     d.people_count + d.car_count, // intensity
   ]);
 
+  const mapCenter: LatLngExpression = [12.8797, 121.774];
+
   return (
     <MapContainer
-      center={[12.8797, 121.774]} // default center on Philippines
-      zoom={5}
-      scrollWheelZoom={true}
+      {...({ center: mapCenter, zoom: 5, scrollWheelZoom: true } as any)}
       style={{ height: "500px", width: "100%" }}
     >
       <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        {...({ url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" } as any)}
       />
 
       <HeatmapLayer points={heatPoints} />
